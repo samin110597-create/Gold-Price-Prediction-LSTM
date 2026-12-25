@@ -2,31 +2,31 @@
   "version": "technical-playbooks-v1",
   "status": "DESCRIPTIVE REPLAY \u2014 NOT CALIBRATED",
   "note": "Fixed signal, later close confirmation, next-bar open, frozen TP1/stop. Stop-first on ambiguous bars; adverse stop gaps at open. No overlapping positions within a rule/direction. Final 20% shown separately; no parameter selection. Gross results exclude fees/slippage and are not a future probability.",
-  "cutoff": "2026-06-26T06:00:00+00:00",
+  "cutoff": "2026-08-04T18:00:00+00:00",
   "modes": {
     "Adaptive": {
       "by_rule": {
         "EMA_PULLBACK": {
           "earlier_history": {
-            "n": 5,
-            "tp1_first": 0.6,
+            "n": 7,
+            "tp1_first": 0.5714285714285714,
             "wilson95": [
-              0.23071993220883708,
-              0.8823817688407467
+              0.2504542304090258,
+              0.8417830777373732
             ],
-            "mean_gross_r": 0.40162375931141303,
-            "stops": 2,
+            "mean_gross_r": 0.3647518628448666,
+            "stops": 3,
             "timeouts": 0
           },
           "recent_holdout": {
             "n": 2,
-            "tp1_first": 0.0,
+            "tp1_first": 0.5,
             "wilson95": [
-              0,
-              0.6576280471103807
+              0.09452865480086614,
+              0.9054713451991339
             ],
-            "mean_gross_r": -1.0,
-            "stops": 2,
+            "mean_gross_r": 0.4232505155148789,
+            "stops": 1,
             "timeouts": 0
           }
         },
@@ -73,7 +73,7 @@
               0,
               0.7934567085261071
             ],
-            "mean_gross_r": -0.4547762037027118,
+            "mean_gross_r": -0.45477015085735756,
             "stops": 0,
             "timeouts": 1
           }
@@ -98,13 +98,13 @@
         },
         "RSI_RECLAIM": {
           "earlier_history": {
-            "n": 2,
-            "tp1_first": 0.0,
+            "n": 3,
+            "tp1_first": 0.3333333333333333,
             "wilson95": [
-              0,
-              0.6576280471103807
+              0.0614903152761605,
+              0.7923450448735121
             ],
-            "mean_gross_r": -1.0,
+            "mean_gross_r": -0.1516185855478831,
             "stops": 2,
             "timeouts": 0
           },
@@ -143,7 +143,7 @@
               0.20654329147389294,
               1
             ],
-            "mean_gross_r": 1.0612338297312158,
+            "mean_gross_r": 1.061233829731866,
             "stops": 0,
             "timeouts": 0
           },
@@ -272,10 +272,13 @@
         },
         "FLOW_TURN": {
           "earlier_history": {
-            "n": 0,
-            "tp1_first": null,
-            "wilson95": null,
-            "mean_gross_r": null,
+            "n": 1,
+            "tp1_first": 1.0,
+            "wilson95": [
+              0.20654329147389294,
+              1
+            ],
+            "mean_gross_r": 1.5451442433563507,
             "stops": 0,
             "timeouts": 0
           },
@@ -308,10 +311,13 @@
         },
         "VWAP_RECLAIM": {
           "earlier_history": {
-            "n": 0,
-            "tp1_first": null,
-            "wilson95": null,
-            "mean_gross_r": null,
+            "n": 1,
+            "tp1_first": 1.0,
+            "wilson95": [
+              0.20654329147389294,
+              1
+            ],
+            "mean_gross_r": 1.5451442433563507,
             "stops": 0,
             "timeouts": 0
           },
@@ -348,6 +354,74 @@
       },
       "records": [
         {
+          "id": "db4d1c3c1f642702956c8afe",
+          "kind": "EMA_PULLBACK",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "2ff34ed7e049ba9159634bb5",
+          "kind": "RSI_RECLAIM",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "ef8a8351a76d4fa7ae3fab24",
+          "kind": "FLOW_TURN",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "7698313ec6e9289cd1af23e4",
+          "kind": "VWAP_RECLAIM",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
           "id": "671e8f1632f9539d0c2c5cfe",
           "kind": "EMA_PULLBACK",
           "direction": 1,
@@ -358,10 +432,10 @@
           "entry_bar_close": "2025-03-18T02:00:00+00:00",
           "confirmation_time": "2025-03-17T21:00:00+00:00",
           "entry": 34.380001068115234,
-          "entry_rr": 1.0612338297312158,
+          "entry_rr": 1.061233829731866,
           "time": "2025-03-18T14:00:00+00:00",
           "exit": 34.86000061035156,
-          "gross_r": 1.0612338297312158,
+          "gross_r": 1.061233829731866,
           "ambiguous": false
         },
         {
@@ -375,10 +449,10 @@
           "entry_bar_close": "2025-03-18T02:00:00+00:00",
           "confirmation_time": "2025-03-17T21:00:00+00:00",
           "entry": 34.380001068115234,
-          "entry_rr": 1.0612338297312158,
+          "entry_rr": 1.061233829731866,
           "time": "2025-03-18T14:00:00+00:00",
           "exit": 34.86000061035156,
-          "gross_r": 1.0612338297312158,
+          "gross_r": 1.061233829731866,
           "ambiguous": false
         },
         {
@@ -579,9 +653,9 @@
           "entry_bar_close": "2026-06-15T14:00:00+00:00",
           "confirmation_time": "2026-06-15T10:00:00+00:00",
           "entry": 70.77999877929688,
-          "entry_rr": 2.4107531871314434,
+          "entry_rr": 2.4110521192012353,
           "time": "2026-06-16T02:00:00+00:00",
-          "exit": 69.60609103703558,
+          "exit": 69.60623658290261,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -596,9 +670,9 @@
           "entry_bar_close": "2026-06-15T14:00:00+00:00",
           "confirmation_time": "2026-06-15T10:00:00+00:00",
           "entry": 70.77999877929688,
-          "entry_rr": 2.4107531871314434,
+          "entry_rr": 2.4110521192012353,
           "time": "2026-06-16T02:00:00+00:00",
-          "exit": 69.60609103703558,
+          "exit": 69.60623658290261,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -607,15 +681,15 @@
           "kind": "EMA_PULLBACK",
           "direction": -1,
           "origin": "2026-06-29T02:00:00+00:00",
-          "partition": "recent_holdout",
+          "partition": "earlier_history",
           "state": "STOP TOUCHED",
           "entry_time": "2026-06-29T10:00:00+00:00",
           "entry_bar_close": "2026-06-29T14:00:00+00:00",
           "confirmation_time": "2026-06-29T10:00:00+00:00",
           "entry": 58.16999816894531,
-          "entry_rr": 1.5721029652408638,
+          "entry_rr": 1.5721054886630987,
           "time": "2026-06-30T10:00:00+00:00",
-          "exit": 59.70933638180502,
+          "exit": 59.70933391097828,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -630,9 +704,9 @@
           "entry_bar_close": "2026-08-21T14:00:00+00:00",
           "confirmation_time": "2026-08-21T10:00:00+00:00",
           "entry": 69.4800033569336,
-          "entry_rr": 1.5541266270533767,
+          "entry_rr": 1.5541268578780418,
           "time": "2026-08-25T06:00:00+00:00",
-          "exit": 68.30249685919742,
+          "exit": 68.30249703408504,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -647,9 +721,9 @@
           "entry_bar_close": "2026-09-29T02:00:00+00:00",
           "confirmation_time": "2026-09-28T21:00:00+00:00",
           "entry": 61.029998779296875,
-          "entry_rr": 2.9281205762462057,
+          "entry_rr": 2.9280816044159246,
           "time": "2026-10-02T06:00:00+00:00",
-          "gross_r": -0.4547762037027118
+          "gross_r": -0.45477015085735756
         },
         {
           "id": "6e60a8e8f2dcefa6c53e1cfd",
@@ -662,44 +736,61 @@
           "entry_bar_close": "2026-10-28T10:00:00+00:00",
           "confirmation_time": "2026-10-28T06:00:00+00:00",
           "entry": 53.88999938964844,
-          "entry_rr": 1.0451593195855216,
+          "entry_rr": 1.0451135685896462,
           "time": "2026-10-28T21:00:00+00:00",
-          "exit": 54.669783496661125,
+          "exit": 54.66981763256801,
           "gross_r": -1.0,
+          "ambiguous": false
+        },
+        {
+          "id": "7fd779196b2d2112b4223518",
+          "kind": "EMA_PULLBACK",
+          "direction": -1,
+          "origin": "2026-11-23T19:00:00+00:00",
+          "partition": "recent_holdout",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2026-11-24T03:00:00+00:00",
+          "entry_bar_close": "2026-11-24T07:00:00+00:00",
+          "confirmation_time": "2026-11-24T03:00:00+00:00",
+          "entry": 42.69499969482422,
+          "entry_rr": 1.8465010310297578,
+          "time": "2026-11-24T19:00:00+00:00",
+          "exit": 40.6150016784668,
+          "gross_r": 1.8465010310297578,
           "ambiguous": false
         }
       ],
       "excluded": {
-        "MISSED": 7,
-        "INVALIDATED": 66,
-        "POOR ENTRY": 21,
-        "EXPIRED": 19,
-        "UNAVAILABLE": 9
+        "INVALIDATED": 76,
+        "POOR ENTRY": 28,
+        "EXPIRED": 16,
+        "MISSED": 9,
+        "UNAVAILABLE": 12
       }
     },
     "Strict": {
       "by_rule": {
         "EMA_PULLBACK": {
           "earlier_history": {
-            "n": 3,
-            "tp1_first": 0.3333333333333333,
+            "n": 5,
+            "tp1_first": 0.4,
             "wilson95": [
-              0.0614903152761605,
-              0.7923450448735121
+              0.1176182311592533,
+              0.769280067791163
             ],
-            "mean_gross_r": -0.16061569313168675,
-            "stops": 2,
+            "mean_gross_r": 0.012659432792258053,
+            "stops": 3,
             "timeouts": 0
           },
           "recent_holdout": {
             "n": 1,
-            "tp1_first": 0.0,
+            "tp1_first": 1.0,
             "wilson95": [
-              0,
-              0.7934567085261071
+              0.20654329147389294,
+              1
             ],
-            "mean_gross_r": -1.0,
-            "stops": 1,
+            "mean_gross_r": 1.8465010310297578,
+            "stops": 0,
             "timeouts": 0
           }
         },
@@ -759,13 +850,13 @@
         },
         "RSI_RECLAIM": {
           "earlier_history": {
-            "n": 1,
-            "tp1_first": 0.0,
+            "n": 2,
+            "tp1_first": 0.5,
             "wilson95": [
-              0,
-              0.7934567085261071
+              0.09452865480086614,
+              0.9054713451991339
             ],
-            "mean_gross_r": -1.0,
+            "mean_gross_r": 0.27257212167817535,
             "stops": 1,
             "timeouts": 0
           },
@@ -924,10 +1015,13 @@
         },
         "FLOW_TURN": {
           "earlier_history": {
-            "n": 0,
-            "tp1_first": null,
-            "wilson95": null,
-            "mean_gross_r": null,
+            "n": 1,
+            "tp1_first": 1.0,
+            "wilson95": [
+              0.20654329147389294,
+              1
+            ],
+            "mean_gross_r": 1.5451442433563507,
             "stops": 0,
             "timeouts": 0
           },
@@ -960,10 +1054,13 @@
         },
         "VWAP_RECLAIM": {
           "earlier_history": {
-            "n": 0,
-            "tp1_first": null,
-            "wilson95": null,
-            "mean_gross_r": null,
+            "n": 1,
+            "tp1_first": 1.0,
+            "wilson95": [
+              0.20654329147389294,
+              1
+            ],
+            "mean_gross_r": 1.5451442433563507,
             "stops": 0,
             "timeouts": 0
           },
@@ -996,6 +1093,74 @@
         }
       },
       "records": [
+        {
+          "id": "db4d1c3c1f642702956c8afe",
+          "kind": "EMA_PULLBACK",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "2ff34ed7e049ba9159634bb5",
+          "kind": "RSI_RECLAIM",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "ef8a8351a76d4fa7ae3fab24",
+          "kind": "FLOW_TURN",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
+        {
+          "id": "7698313ec6e9289cd1af23e4",
+          "kind": "VWAP_RECLAIM",
+          "direction": 1,
+          "origin": "2025-02-03T07:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2025-02-03T11:00:00+00:00",
+          "entry_bar_close": "2025-02-03T15:00:00+00:00",
+          "confirmation_time": "2025-02-03T11:00:00+00:00",
+          "entry": 32.1349983215332,
+          "entry_rr": 1.5451442433563507,
+          "time": "2025-02-04T15:00:00+00:00",
+          "exit": 32.91999816894531,
+          "gross_r": 1.5451442433563507,
+          "ambiguous": false
+        },
         {
           "id": "cca8703592b2aa62fd2c6aa4",
           "kind": "EMA_PULLBACK",
@@ -1069,24 +1234,40 @@
           "kind": "EMA_PULLBACK",
           "direction": -1,
           "origin": "2026-06-29T02:00:00+00:00",
-          "partition": "recent_holdout",
+          "partition": "earlier_history",
           "state": "STOP TOUCHED",
           "entry_time": "2026-06-29T10:00:00+00:00",
           "entry_bar_close": "2026-06-29T14:00:00+00:00",
           "confirmation_time": "2026-06-29T10:00:00+00:00",
           "entry": 58.16999816894531,
-          "entry_rr": 1.5721029652408638,
+          "entry_rr": 1.5721054886630987,
           "time": "2026-06-30T10:00:00+00:00",
-          "exit": 59.70933638180502,
+          "exit": 59.70933391097828,
           "gross_r": -1.0,
+          "ambiguous": false
+        },
+        {
+          "id": "7fd779196b2d2112b4223518",
+          "kind": "EMA_PULLBACK",
+          "direction": -1,
+          "origin": "2026-11-23T19:00:00+00:00",
+          "partition": "recent_holdout",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2026-11-24T03:00:00+00:00",
+          "entry_bar_close": "2026-11-24T07:00:00+00:00",
+          "confirmation_time": "2026-11-24T03:00:00+00:00",
+          "entry": 42.69499969482422,
+          "entry_rr": 1.8465010310297578,
+          "time": "2026-11-24T19:00:00+00:00",
+          "exit": 40.6150016784668,
+          "gross_r": 1.8465010310297578,
           "ambiguous": false
         }
       ],
       "excluded": {
         "INVALIDATED": 23,
         "POOR ENTRY": 11,
-        "UNAVAILABLE": 2,
-        "EXPIRED": 3
+        "UNAVAILABLE": 5
       }
     }
   }
