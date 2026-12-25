@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +42,7 @@ jobs:
       - name: Regression and causal timing tests
         run: |
           python -m pytest tests -q --junitxml=test-results.xml
-          node --test tests/test_*.mjs
+          node --test tests/test_*.mjs market-comparison.test.cjs
       - name: Fetch one snapshot and evaluate both metals
         env:
           OPENBLAS_NUM_THREADS: "1"
