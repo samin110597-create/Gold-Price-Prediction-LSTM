@@ -34,6 +34,7 @@ test('bad data and different instruments are rejected',()=>{
 
 test('gateway outage falls through, cached map stays separate, no credentials',async()=>{
   const calls=[], ui={};
+  const fixed=Date.parse('2026-01-05T15:31:00Z');
   let offline=false;
   function field(k) {
     return ui[k] ??= {value:k==='asset'?'STOCK':'NVDA',getAttribute:()=>'false',addEventListener(){}};
@@ -42,18 +43,19 @@ test('gateway outage falls through, cached map stays separate, no credentials',a
   field('market-comparison').attachShadow=()=>root;
   field('details').open=true;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'assets/market-comparison.js'),'utf8'),{
+    Date:class extends Date { static now(){return fixed;} },
     document:{getElementById:field,addEventListener(){}},
     setInterval(){},setTimeout(){},clearTimeout(){},AbortSignal,
     fetch:async (u,opt)=>{
       calls.push([u,opt.credentials]);
       const s=u.split(/[=/]/).pop();
       if (offline && u.includes('stockanalysis')) return {ok:false};
-      if (u.includes('/raw/')) return {ok:true,json:async()=>({symbol:s.split('.')[0],quote:{price:90,as_of:Date.now()/1000-600,provider:'fixture'}})};
+      if (u.includes('/raw/')) return {ok:true,json:async()=>({symbol:s.split('.')[0],quote:{price:90,as_of:fixed/1000-600,provider:'fixture'}})};
       if (u.includes('workers.dev')) return {ok:false};
       return {ok:true,json:async()=>u.includes('runtime-config')?
         {apiBase:'https://stock-truth-data.test.workers.dev'}:
-        u.includes('algoxflow')?{...map,ticker:s,updated:new Date(Date.now()-10000).toISOString()}:
-        {data:{symbol:s,p:104.8,ts:Date.now()-5000}}};
+        u.includes('algoxflow')?{...map,ticker:s,updated:new Date(fixed-10000).toISOString()}:
+        {data:{symbol:s,p:104.8,ts:fixed-5000}}};
     }
   });
   await field('details').ontoggle();
@@ -69,4 +71,11 @@ test('gateway outage falls through, cached map stays separate, no credentials',a
   assert.match(field('source').textContent,/Saved Q-State/);
   assert.match(field('price').textContent,/older quote/);
   assert.match(field('meaning').textContent,/snapshot price/);
+});
+
+test('US sessions reject stale prices and earlier maps',()=>{
+  const pre=Date.parse('2026-12-23T11:00Z');
+  assert.equal(normalizeQuote({...quote,as_of:pre/1000-120},'ABC',pre).old,false);
+  assert.equal(normalizeQuote({...quote,as_of:pre/1000-181},'ABC',pre).old,true);
+  assert.equal(normalizeMap({...map,updated:'2026-12-23T10:58:00Z'},'ABC',pre).old,true);
 });
