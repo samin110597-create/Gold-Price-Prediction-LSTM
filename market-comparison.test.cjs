@@ -34,6 +34,7 @@ test('bad data and different instruments are rejected',()=>{
 
 test('gateway outage falls through, cached map stays separate, no credentials',async()=>{
   const calls=[], ui={};
+  let offline=false;
   function field(k) {
     return ui[k] ??= {value:k==='asset'?'STOCK':'NVDA',getAttribute:()=>'false',addEventListener(){}};
   }
@@ -46,6 +47,8 @@ test('gateway outage falls through, cached map stays separate, no credentials',a
     fetch:async (u,opt)=>{
       calls.push([u,opt.credentials]);
       const s=u.split(/[=/]/).pop();
+      if (offline && u.includes('stockanalysis')) return {ok:false};
+      if (u.includes('/raw/')) return {ok:true,json:async()=>({symbol:s.split('.')[0],quote:{price:90,as_of:Date.now()/1000-600,provider:'fixture'}})};
       if (u.includes('workers.dev')) return {ok:false};
       return {ok:true,json:async()=>u.includes('runtime-config')?
         {apiBase:'https://stock-truth-data.test.workers.dev'}:
@@ -61,4 +64,9 @@ test('gateway outage falls through, cached map stays separate, no credentials',a
   assert.equal(calls.filter(([x])=>x.includes('algoxflow')).length,1);
   assert.equal(calls.filter(([x])=>x.includes('workers.dev')).length,2);
   assert.ok(calls.every(([,c])=>c==='omit'));
+  offline=true;
+  await field('button').onclick();
+  assert.match(field('source').textContent,/Saved Q-State/);
+  assert.match(field('price').textContent,/older quote/);
+  assert.match(field('meaning').textContent,/snapshot price/);
 });

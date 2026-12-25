@@ -94,6 +94,7 @@
   async function quotes(s) {
     config ??= get(root+'quant/runtime-config.json');
     const base = (await config)?.apiBase;
+    if (base==null) config=null;
     const choices = [];
     if (/^https:\/\/stock-truth-data\.[a-z0-9-]+\.workers\.dev$/.test(base)) {
       const a = await get(base+'/v1/quote?symbol='+s);
@@ -109,8 +110,10 @@
     }
     if (!choices.some(q=>Date.now()-q.as_of*1000<=90000)) {
       const saved = await get(root+'data/raw/'+s+'.json');
-      if (saved?.symbol===s && normalizeQuote(saved.quote,s,Date.now())) {
-        choices.push({...saved.quote, provider:'Saved Q-State · '+saved.quote.provider});
+      // Legacy quotes inherit the symbol only from a matching Q-State envelope.
+      const candidate = {symbol:s,...saved?.quote};
+      if (saved?.symbol===s && normalizeQuote(candidate,s,Date.now())) {
+        choices.push({...candidate, provider:'Saved Q-State · '+candidate.provider});
       }
     }
     return choices.sort((a,b)=>b.as_of-a.as_of)[0];
