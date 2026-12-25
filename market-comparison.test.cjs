@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ctx = {module:{}};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname,'market-comparison.js'),'utf8'),ctx);
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'assets/market-comparison.js'),'utf8'),ctx);
 const {normalizeQuote,normalizeMap,describe,symbolOK}=ctx.module.exports;
 const now = Date.parse('2026-01-05T15:31:00Z');
 const map = {ticker:'ABC',spot:100,totalGex:8,updated:'2026-01-05T15:25:00Z',
@@ -40,7 +40,7 @@ test('gateway outage falls through, cached map stays separate, no credentials',a
   const root={getElementById:field,querySelector:field};
   field('market-comparison').attachShadow=()=>root;
   field('details').open=true;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'market-comparison.js'),'utf8'),{
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'assets/market-comparison.js'),'utf8'),{
     document:{getElementById:field,addEventListener(){}},
     setInterval(){},setTimeout(){},clearTimeout(){},AbortSignal,
     fetch:async (u,opt)=>{
