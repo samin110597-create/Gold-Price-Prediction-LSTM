@@ -2,7 +2,7 @@
   "version": "technical-playbooks-v1",
   "status": "DESCRIPTIVE REPLAY \u2014 NOT CALIBRATED",
   "note": "Fixed signal, later close confirmation, next-bar open, frozen TP1/stop. Stop-first on ambiguous bars; adverse stop gaps at open. No overlapping positions within a rule/direction. Final 20% shown separately; no parameter selection. Gross results exclude fees/slippage and are not a future probability.",
-  "cutoff": "2022-10-10T21:00:00+00:00",
+  "cutoff": "2022-10-11T21:00:00+00:00",
   "modes": {
     "Adaptive": {
       "by_rule": {
@@ -32,14 +32,14 @@
         },
         "RANGE_BREAKOUT": {
           "earlier_history": {
-            "n": 12,
-            "tp1_first": 0.3333333333333333,
+            "n": 13,
+            "tp1_first": 0.3076923076923077,
             "wilson95": [
-              0.13811783989736134,
-              0.609382412602386
+              0.12680497161618087,
+              0.5763111218666236
             ],
-            "mean_gross_r": -0.20700973606850318,
-            "stops": 8,
+            "mean_gross_r": -0.31661533043149276,
+            "stops": 9,
             "timeouts": 0
           },
           "recent_holdout": {
@@ -80,14 +80,14 @@
         },
         "SQUEEZE_RELEASE": {
           "earlier_history": {
-            "n": 3,
-            "tp1_first": 0.6666666666666666,
+            "n": 4,
+            "tp1_first": 0.5,
             "wilson95": [
-              0.2076549551264879,
-              0.9385096847238394
+              0.15003570882017148,
+              0.8499642911798285
             ],
-            "mean_gross_r": 0.717534795257755,
-            "stops": 1,
+            "mean_gross_r": 0.13018048074647443,
+            "stops": 2,
             "timeouts": 0
           },
           "recent_holdout": {
@@ -245,14 +245,14 @@
         },
         "STRUCTURE_BREAK": {
           "earlier_history": {
-            "n": 5,
-            "tp1_first": 0.6,
+            "n": 6,
+            "tp1_first": 0.5,
             "wilson95": [
-              0.23071993220883708,
-              0.8823817688407467
+              0.18761280689940868,
+              0.8123871931005913
             ],
-            "mean_gross_r": 0.4821143557635663,
-            "stops": 2,
+            "mean_gross_r": 0.12978155267174404,
+            "stops": 3,
             "timeouts": 0
           },
           "recent_holdout": {
@@ -1069,6 +1069,57 @@
           "ambiguous": false
         },
         {
+          "id": "42a71a69282849e5b54e4be0",
+          "kind": "RANGE_BREAKOUT",
+          "direction": 1,
+          "origin": "2022-10-03T21:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "STOP TOUCHED",
+          "entry_time": "2022-10-04T22:00:00+00:00",
+          "entry_bar_close": "2022-10-05T21:00:00+00:00",
+          "confirmation_time": "2022-10-04T21:00:00+00:00",
+          "entry": 20.795000076293945,
+          "entry_rr": 1.668802332431261,
+          "time": "2022-10-10T21:00:00+00:00",
+          "exit": 19.690000534057617,
+          "gross_r": -1.6318824627873674,
+          "ambiguous": false
+        },
+        {
+          "id": "6c140e627bc85efa8126fb6f",
+          "kind": "SQUEEZE_RELEASE",
+          "direction": 1,
+          "origin": "2022-10-03T21:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "STOP TOUCHED",
+          "entry_time": "2022-10-04T22:00:00+00:00",
+          "entry_bar_close": "2022-10-05T21:00:00+00:00",
+          "confirmation_time": "2022-10-04T21:00:00+00:00",
+          "entry": 20.795000076293945,
+          "entry_rr": 1.668802332431261,
+          "time": "2022-10-10T21:00:00+00:00",
+          "exit": 19.690000534057617,
+          "gross_r": -1.6318824627873674,
+          "ambiguous": false
+        },
+        {
+          "id": "d6ff56016c768ac21bec5636",
+          "kind": "STRUCTURE_BREAK",
+          "direction": 1,
+          "origin": "2022-10-03T21:00:00+00:00",
+          "partition": "earlier_history",
+          "state": "STOP TOUCHED",
+          "entry_time": "2022-10-04T22:00:00+00:00",
+          "entry_bar_close": "2022-10-05T21:00:00+00:00",
+          "confirmation_time": "2022-10-04T21:00:00+00:00",
+          "entry": 20.795000076293945,
+          "entry_rr": 1.668802332431261,
+          "time": "2022-10-10T21:00:00+00:00",
+          "exit": 19.690000534057617,
+          "gross_r": -1.6318824627873674,
+          "ambiguous": false
+        },
+        {
           "id": "ece06c4c67d1e848c4b7b359",
           "kind": "RANGE_BREAKOUT",
           "direction": -1,
@@ -1330,7 +1381,6 @@
         "MISSED": 93,
         "POOR ENTRY": 61,
         "EXPIRED": 24,
-        "PARTITION_BOUNDARY": 3,
         "OVERLAP": 2
       }
     },
