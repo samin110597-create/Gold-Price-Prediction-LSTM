@@ -470481,6 +470481,55 @@
       "holding_bars": 20,
       "plan_note": "Later completed close beyond trigger; next-bar open is a hypothetical entry. Levels stay fixed. No known objective means no mapped trade.",
       "first_published": "2026-12-31T23:49:02.380977+00:00"
+    },
+    "6d62bb5e22b91ac6b865bb7a": {
+      "id": "6d62bb5e22b91ac6b865bb7a",
+      "version": "technical-playbooks-v1",
+      "asset": "silver",
+      "timeframe": "1w",
+      "kind": "SWEEP_RECLAIM",
+      "family": "Reversal",
+      "name": "Liquidity sweep and reclaim",
+      "direction": 1,
+      "time": "2026-12-31T22:00:00+00:00",
+      "price_at_signal": 42.44200134277344,
+      "trigger": 42.8612175421523,
+      "stop": 39.771564396896565,
+      "targets": [
+        {
+          "price": 52.28651096741679,
+          "basis": "EMA20 frozen at signal",
+          "known_at": "2026-12-31T22:00:00+00:00"
+        },
+        {
+          "price": 53.34000015258789,
+          "basis": "Confirmed swing",
+          "known_at": "2025-11-07T22:00:00+00:00"
+        }
+      ],
+      "risk_reward": [
+        3.0505992039065375,
+        3.3915724897877597
+      ],
+      "quality": 25,
+      "quality_components": {
+        "trend": 0,
+        "momentum": 0,
+        "volume_flow": 0,
+        "location": 25
+      },
+      "mode_match": {
+        "Adaptive": false,
+        "Strict": false
+      },
+      "higher_direction": 0,
+      "higher_time": null,
+      "evidence": "Price pierces a confirmed major swing and closes back across it.",
+      "probability": null,
+      "confirmation_bars": 3,
+      "holding_bars": 20,
+      "plan_note": "Later completed close beyond trigger; next-bar open is a hypothetical entry. Levels stay fixed. No known objective means no mapped trade.",
+      "first_published": "2027-01-01T13:21:01.121846+00:00"
     }
   },
   "observations": {
@@ -515791,14 +515840,20 @@
       "reason": "Opening reward/risk fails the selected mode"
     },
     "8bc9d2c7a305502b6d83f7a5": {
-      "state": "CONFIRMED",
-      "time": "2026-12-30T22:00:00+00:00",
-      "reason": "Completed close confirmed; next completed entry bar is not available"
+      "state": "TRIGGERED",
+      "entry_time": "2026-12-30T23:00:00+00:00",
+      "entry_bar_close": "2026-12-31T22:00:00+00:00",
+      "confirmation_time": "2026-12-30T22:00:00+00:00",
+      "entry": 3537.39990234375,
+      "entry_rr": 1.0225133344839137
     },
     "610d36c79cbd07e70aebe4ce": {
-      "state": "CONFIRMED",
-      "time": "2026-12-30T22:00:00+00:00",
-      "reason": "Completed close confirmed; next completed entry bar is not available"
+      "state": "TRIGGERED",
+      "entry_time": "2026-12-30T23:00:00+00:00",
+      "entry_bar_close": "2026-12-31T22:00:00+00:00",
+      "confirmation_time": "2026-12-30T22:00:00+00:00",
+      "entry": 3537.39990234375,
+      "entry_rr": 1.0225133344839137
     },
     "20659d3f4b52c0a95886a1d1": {
       "state": "INVALIDATED",
@@ -516561,7 +516616,9 @@
       "reason": "Objective traded before a valid entry; do not chase"
     },
     "c2d37198bdc02d7023265c9f": {
-      "state": "WATCH"
+      "state": "INVALIDATED",
+      "time": "2026-12-31T22:00:00+00:00",
+      "reason": "Invalidation traded before entry"
     },
     "eea78d475840ad470aad9afb": {
       "state": "INVALIDATED",
@@ -516619,10 +516676,14 @@
       "reason": "Objective traded before a valid entry; do not chase"
     },
     "99cc05da4f097a0fb7779e60": {
-      "state": "WATCH"
+      "state": "INVALIDATED",
+      "time": "2026-12-31T22:00:00+00:00",
+      "reason": "Invalidation traded before entry"
     },
     "62a450c14b7c539c2a6ab85e": {
-      "state": "WATCH"
+      "state": "INVALIDATED",
+      "time": "2026-12-31T22:00:00+00:00",
+      "reason": "Invalidation traded before entry"
     },
     "1666065d069de6fda133d181": {
       "state": "MISSED",
@@ -517301,6 +517362,9 @@
       "reason": "Objective traded before a valid entry; do not chase"
     },
     "260320f7ec1a310b1f62a497": {
+      "state": "WATCH"
+    },
+    "6d62bb5e22b91ac6b865bb7a": {
       "state": "WATCH"
     }
   }
