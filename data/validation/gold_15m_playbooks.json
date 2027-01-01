@@ -2,19 +2,19 @@
   "version": "technical-playbooks-v1",
   "status": "DESCRIPTIVE REPLAY \u2014 NOT CALIBRATED",
   "note": "Fixed signal, later close confirmation, next-bar open, frozen TP1/stop. Stop-first on ambiguous bars; adverse stop gaps at open. No overlapping positions within a rule/direction. Final 20% shown separately; no parameter selection. Gross results exclude fees/slippage and are not a future probability.",
-  "cutoff": "2026-12-18T09:45:00+00:00",
+  "cutoff": "2026-12-18T10:45:00+00:00",
   "modes": {
     "Adaptive": {
       "by_rule": {
         "EMA_PULLBACK": {
           "earlier_history": {
-            "n": 8,
-            "tp1_first": 0.75,
+            "n": 9,
+            "tp1_first": 0.7777777777777778,
             "wilson95": [
-              0.40926987910258916,
-              0.9285223111419724
+              0.4525833436728054,
+              0.9367762376877727
             ],
-            "mean_gross_r": 0.884132431923881,
+            "mean_gross_r": 0.9691174188193585,
             "stops": 2,
             "timeouts": 0
           },
@@ -116,14 +116,14 @@
         },
         "MACD_TURN": {
           "earlier_history": {
-            "n": 1,
-            "tp1_first": 1.0,
+            "n": 2,
+            "tp1_first": 0.5,
             "wilson95": [
-              0.20654329147389294,
-              1
+              0.09452865480086614,
+              0.9054713451991339
             ],
-            "mean_gross_r": 1.559996176391881,
-            "stops": 0,
+            "mean_gross_r": 0.2799980881959405,
+            "stops": 1,
             "timeouts": 0
           },
           "recent_holdout": {
@@ -137,13 +137,13 @@
         },
         "ENGULFING_REJECTION": {
           "earlier_history": {
-            "n": 3,
-            "tp1_first": 0.3333333333333333,
+            "n": 4,
+            "tp1_first": 0.5,
             "wilson95": [
-              0.0614903152761605,
-              0.7923450448735121
+              0.15003570882017148,
+              0.8499642911798285
             ],
-            "mean_gross_r": -0.2368098476838171,
+            "mean_gross_r": 0.23464194273293204,
             "stops": 2,
             "timeouts": 0
           },
@@ -158,10 +158,13 @@
         },
         "PIN_REJECTION": {
           "earlier_history": {
-            "n": 0,
-            "tp1_first": null,
-            "wilson95": null,
-            "mean_gross_r": null,
+            "n": 1,
+            "tp1_first": 1.0,
+            "wilson95": [
+              0.20654329147389294,
+              1
+            ],
+            "mean_gross_r": 1.6489973139831795,
             "stops": 0,
             "timeouts": 0
           },
@@ -360,6 +363,74 @@
       },
       "records": [
         {
+          "id": "af591def3474b40ce921774b",
+          "kind": "MACD_TURN",
+          "direction": 1,
+          "origin": "2026-11-03T21:45:00+00:00",
+          "partition": "earlier_history",
+          "state": "STOP TOUCHED",
+          "entry_time": "2026-11-03T23:00:00+00:00",
+          "entry_bar_close": "2026-11-03T23:15:00+00:00",
+          "confirmation_time": "2026-11-03T22:00:00+00:00",
+          "entry": 3940.800048828125,
+          "entry_rr": 1.0411321302897687,
+          "time": "2026-11-03T23:45:00+00:00",
+          "exit": 3936.1896360971405,
+          "gross_r": -1.0,
+          "ambiguous": true
+        },
+        {
+          "id": "407c112603b21fbd40dd038b",
+          "kind": "EMA_PULLBACK",
+          "direction": 1,
+          "origin": "2026-11-04T03:15:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2026-11-04T03:30:00+00:00",
+          "entry_bar_close": "2026-11-04T03:45:00+00:00",
+          "confirmation_time": "2026-11-04T03:30:00+00:00",
+          "entry": 3950.5,
+          "entry_rr": 1.6489973139831795,
+          "time": "2026-11-04T05:45:00+00:00",
+          "exit": 3974.39990234375,
+          "gross_r": 1.6489973139831795,
+          "ambiguous": false
+        },
+        {
+          "id": "2d27dcc1c276069ecb890eae",
+          "kind": "ENGULFING_REJECTION",
+          "direction": 1,
+          "origin": "2026-11-04T03:15:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2026-11-04T03:30:00+00:00",
+          "entry_bar_close": "2026-11-04T03:45:00+00:00",
+          "confirmation_time": "2026-11-04T03:30:00+00:00",
+          "entry": 3950.5,
+          "entry_rr": 1.6489973139831795,
+          "time": "2026-11-04T05:45:00+00:00",
+          "exit": 3974.39990234375,
+          "gross_r": 1.6489973139831795,
+          "ambiguous": false
+        },
+        {
+          "id": "70d9ffb039040d30f13fe7b2",
+          "kind": "PIN_REJECTION",
+          "direction": 1,
+          "origin": "2026-11-04T03:15:00+00:00",
+          "partition": "earlier_history",
+          "state": "OBJECTIVE TOUCHED",
+          "entry_time": "2026-11-04T03:30:00+00:00",
+          "entry_bar_close": "2026-11-04T03:45:00+00:00",
+          "confirmation_time": "2026-11-04T03:30:00+00:00",
+          "entry": 3950.5,
+          "entry_rr": 1.6489973139831795,
+          "time": "2026-11-04T05:45:00+00:00",
+          "exit": 3974.39990234375,
+          "gross_r": 1.6489973139831795,
+          "ambiguous": false
+        },
+        {
           "id": "086ff41fa5efba7a01b215c5",
           "kind": "FLOW_TURN",
           "direction": 1,
@@ -370,9 +441,9 @@
           "entry_bar_close": "2026-11-06T09:15:00+00:00",
           "confirmation_time": "2026-11-06T09:00:00+00:00",
           "entry": 4085.800048828125,
-          "entry_rr": 3.0752224029091053,
+          "entry_rr": 3.075222402918673,
           "time": "2026-11-06T12:00:00+00:00",
-          "exit": 4072.207520109362,
+          "exit": 4072.2075201094044,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -387,9 +458,9 @@
           "entry_bar_close": "2026-11-06T09:30:00+00:00",
           "confirmation_time": "2026-11-06T09:15:00+00:00",
           "entry": 4087.89990234375,
-          "entry_rr": 3.8265186156584883,
+          "entry_rr": 3.8265186156729123,
           "time": "2026-11-06T10:15:00+00:00",
-          "exit": 4077.5248854419524,
+          "exit": 4077.5248854419915,
           "gross_r": -1.0,
           "ambiguous": false
         },
@@ -1139,10 +1210,10 @@
         }
       ],
       "excluded": {
-        "INVALIDATED": 69,
-        "EXPIRED": 27,
-        "MISSED": 3,
-        "POOR ENTRY": 38,
+        "EXPIRED": 26,
+        "INVALIDATED": 71,
+        "POOR ENTRY": 45,
+        "MISSED": 2,
         "OVERLAP": 2,
         "UNAVAILABLE": 4
       }
@@ -1633,8 +1704,8 @@
         }
       ],
       "excluded": {
-        "INVALIDATED": 20,
         "POOR ENTRY": 9,
+        "INVALIDATED": 19,
         "EXPIRED": 4,
         "UNAVAILABLE": 1
       }
